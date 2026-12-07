@@ -1,0 +1,76 @@
+{
+  "defaultSelection": [
+    "celaena", "aelin", "rowan", "dorian", "chaol", "yrene", "lorcan", "aedion",
+    "feyre", "rhysand", "cassian", "azriel", "amren", "mor", "nesta", "elain"
+  ],
+  "series": [
+    {
+      "title": "Throne of Glass",
+      "color": "#7d1731",
+      "characters": {
+        "celaena": "Celaena",
+        "aelin": "Aelin",
+        "rowan": "Rowan",
+        "dorian": "Dorian",
+        "chaol": "Chaol",
+        "yrene": "Yrene",
+        "elide": "Elide",
+        "lorcan": "Lorcan",
+        "aedion": "Aedion",
+        "lysandra": "Lysandra",
+        "nehemia": "Nehemia",
+        "manon": "Manon"
+      }
+    },
+    {
+      "title": "ACOTAR",
+      "color": "#7d1731",
+      "characters": {
+        "feyre": "Feyre",
+        "rhysand": "Rhysand",
+        "cassian": "Cassian",
+        "azriel": "Azriel",
+        "amren": "Amren",
+        "mor": "Mor",
+        "emerie": "Emerie",
+        "gwyn": "Gwyn",
+        "nesta": "Nesta",
+        "elain": "Elain"
+      }
+    },
+    {
+      "title": "Crescent City",
+      "color": "#7d1731",
+      "characters": {
+        "hunt": "Hunt",
+        "bryce": "Bryce",
+        "juniper": "Juniper",
+        "lehabah": "Lehabah",
+        "danika": "Danika",
+        "ruhn": "Ruhn",
+        "lidia": "Lidia"
+      }
+    },
+    {
+      "title": "Elfenkrone",
+      "color": "#7d1731",
+      "characters": {
+        "jude": "Jude",
+        "cardan": "Cardan"
+      }
+    },
+    {
+      "title": "FourthWing",
+      "color": "#7d1731",
+      "characters": {
+        "xaden": "Xaden",
+        "violet": "Violet",
+        "liam": "Liam",
+        "sgaeyl": "Sgaeyl",
+        "tairn": "Tairn",
+        "andarna": "Andarna",
+        "dain": "Dain"
+      }
+    }
+  ]
+}

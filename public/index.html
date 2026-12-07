@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#120709">
+  <title>Wer ist es?</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <main id="app">
+    <section class="start" aria-labelledby="start-title">
+      <div class="start-intro">
+        <div class="book" aria-hidden="true"><span></span></div>
+        <h1 id="start-title">Wer ist es?</h1>
+        <p>Das Ratespiel für Fans von Buchreihen</p>
+      </div>
+      <div class="start-actions">
+        <a class="button primary" href="#auswahl">Spiel starten</a>
+        <button class="button" type="button" data-action="instructions">Anleitung lesen</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="instructions" class="sheet" aria-labelledby="instructions-title">
+    <div class="handle" aria-hidden="true"></div>
+    <h2 id="instructions-title">Anleitung</h2>
+    <ol class="instructions">
+      <li>Reihen und mindestens 16 Figuren auswählen</li>
+      <li>16 Figuren auslosen und Brett-Link teilen</li>
+      <li>Geheime Karte ziehen</li>
+      <li>Ja/Nein-Fragen stellen, Karten umdrehen</li>
+      <li>Wer zuerst die Figur errät, gewinnt</li>
+    </ol>
+    <form method="dialog"><button class="button primary" autofocus>Verstanden</button></form>
+  </dialog>
+
+  <dialog id="secret" class="sheet secret" aria-labelledby="secret-title">
+    <div class="handle" aria-hidden="true"></div>
+    <h2 id="secret-title">Deine geheime Karte</h2>
+    <p>Nur du darfst sie sehen</p>
+    <div id="secret-card" class="secret-card" aria-live="polite"></div>
+    <form method="dialog" class="actions">
+      <button class="button primary" autofocus>Verstecken</button>
+      <button class="button" type="button" data-action="redraw">Neu ziehen</button>
+    </form>
+  </dialog>
+
+  <dialog id="share" class="sheet" aria-labelledby="share-title" aria-describedby="share-description">
+    <div class="handle" aria-hidden="true"></div>
+    <h2 id="share-title">Link teilen</h2>
+    <p id="share-description">Mit diesem Link spielt ihr mit denselben Figuren. Die Karten werden für jede Person gemischt und können in einer anderen Reihenfolge liegen.</p>
+    <label for="share-url">Dein Brett-Link</label>
+    <input id="share-url" type="url" readonly>
+    <p id="share-status" class="status" role="status"></p>
+    <form method="dialog" class="actions">
+      <button class="button primary" type="button" data-action="copy">Link kopieren</button>
+      <button class="button">Schließen</button>
+    </form>
+  </dialog>
+</body>
+</html>
