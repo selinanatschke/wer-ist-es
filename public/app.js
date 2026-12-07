@@ -1,5 +1,6 @@
 const boardSize = 16
 
+const portraitExtensions = ['jpg', 'jpeg', 'png', 'webp', 'avif']
 const characterId = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 const series = []
 const characters = new Map()
@@ -19,7 +20,7 @@ const shareStatus = document.querySelector('#share-status')
 let board = []
 let round
 const progress = new Map()
-let portraits = new Map()
+const portraits = new Map()
 
 const icons = {
   back: '<path d="m15 18-6-6 6-6"/>',
@@ -71,7 +72,7 @@ function parseCatalog(catalog) {
 
 async function loadCatalog() {
   try {
-    const response = await fetch('/buchreihen.json')
+    const response = await fetch(new URL('./buchreihen.json', import.meta.url))
     if (!response.ok) throw new Error('Die Datei ist nicht erreichbar.')
     const { groups, defaults } = parseCatalog(await response.json())
 
@@ -96,25 +97,39 @@ function avatar(character) {
   return `<span class="avatar" data-portrait="${character.id}" style="--series-color:${character.color}" aria-hidden="true">${escapeHtml(Array.from(character.name)[0])}</span>`
 }
 
-function addPortraits(root) {
-  for (const placeholder of root.querySelectorAll('.avatar[data-portrait]')) {
-    const path = portraits.get(placeholder.dataset.portrait)
-    if (!path || placeholder.querySelector('img')) continue
+function findPortrait(id) {
+  if (!portraits.has(id)) {
+    const find = async () => {
+      for (const extension of portraitExtensions) {
+        const url = new URL(`./characters/${id}.${extension}`, import.meta.url).href
+        const image = new Image()
+        image.src = url
+        try {
+          await image.decode()
+          return url
+        } catch {
+          // Try the next supported extension.
+        }
+      }
+      return null
+    }
+    portraits.set(id, find())
+  }
+  return portraits.get(id)
+}
+
+async function addPortraits(root) {
+  const placeholders = [...root.querySelectorAll('.avatar[data-portrait]')]
+  await Promise.all(placeholders.map(async placeholder => {
+    const path = await findPortrait(placeholder.dataset.portrait)
+    if (!path || !placeholder.isConnected) return
     const img = document.createElement('img')
     img.alt = ''
     img.addEventListener('error', () => img.remove(), { once: true })
     img.src = path
     placeholder.append(img)
-  }
+  }))
 }
-
-fetch('/characters.json')
-  .then(response => response.ok ? response.json() : {})
-  .then(images => {
-    portraits = new Map(Object.entries(images))
-    addPortraits(document)
-  })
-  .catch(() => { /* The initials remain available. */ })
 
 function renderSelection() {
   app.innerHTML = `

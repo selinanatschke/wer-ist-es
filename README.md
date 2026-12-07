@@ -47,3 +47,11 @@ ihr im Gespräch aus.
 Damit ein Link auf zwei Geräten funktioniert, muss die App von beiden erreichbar sein.
 Im selben WLAN kannst du sie mit `HOST=0.0.0.0 npm start` starten. Öffne sie dann über
 die WLAN-IP des Macs mit Port `3000` und kopiere den Brett-Link von dort.
+
+## Auf GitHub Pages veröffentlichen
+
+In GitHub unter **Settings → Pages** als Quelle **Deploy from a branch** wählen,
+dann den Branch mit der App (z. B. `main`) und den Ordner **/ (root)** auswählen.
+Die `index.html` im Repository-Hauptordner öffnet die App in `public/` und
+übernimmt dabei auch den Brett-Link. GitHub Pages liefert die statischen Dateien
+aus. Für die veröffentlichte App ist `npm start` nicht nötig.
